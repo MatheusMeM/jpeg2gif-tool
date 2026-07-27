@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reorder Images</title>
+    <style>
+        #image-list { list-style: none; padding: 0; }
+        #image-list li { margin: 10px; cursor: move; }
+        #image-list img { width: 100px; }
+    </style>
+</head>
+<body>
+    <h1>Reorder Images</h1>
+    <form action="/create_gif" method="post">
+        <ul id="image-list">
+            {% for filename in filenames %}
+            <li>
+                <img src="{{ url_for('static', filename='uploads/' ~ filename) }}" width="100">
+                <input type="hidden" name="filenames" value="{{ filename }}">
+            </li>
+            {% endfor %}
+        </ul>
+        <label for="delay">Delay between frames (ms):</label>
+        <input type="number" name="delay" value="500" min="0"><br>
+        <label for="loop">Number of loops (0 for infinite):</label>
+        <input type="number" name="loop" value="0" min="0"><br>
+        <button type="submit">Create GIF</button>
+    </form>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <script>
+        new Sortable(document.getElementById('image-list'), {
+            animation: 150,
+            ghostClass: 'sortable-ghost'
+        });
+    </script>
+</body>
+</html>

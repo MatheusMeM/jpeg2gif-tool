@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+# artefatos de runtime do app (uploads do usuario e GIF gerado)
+**/static/uploads/
+**/gifs/
+
+# fontes SF Pro da Apple: licenca proibe redistribuicao, baixe da Apple
+**/static/sf-font/

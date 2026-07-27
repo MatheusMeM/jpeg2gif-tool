@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload JPEG Images</title>
+    <style>
+        @font-face {
+            font-family: 'San Francisco';
+            font-weight: 400;
+            src: url('{{ url_for('static', filename='sf-font/SF-Pro-Display-Regular.otf') }}') format('opentype');
+        }
+        @font-face {
+            font-family: 'San Francisco';
+            font-weight: 500;
+            src: url('{{ url_for('static', filename='sf-font/SF-Pro-Display-Medium.otf') }}') format('opentype');
+        }
+        @font-face {
+            font-family: 'San Francisco';
+            font-weight: 600;
+            src: url('{{ url_for('static', filename='sf-font/SF-Pro-Display-Semibold.otf') }}') format('opentype');
+        }
+        body {
+            font-family: 'San Francisco', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: url('{{ url_for('static', filename='background-image.jpg') }}') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+        #upload-area {
+            border: 2px dashed #d2d2d7;
+            padding: 40px;
+            cursor: pointer;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50%;
+            max-width: 600px;
+            transition: background-color 0.3s ease;
+            border-radius: 10px;
+        }
+        #upload-area.dragover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        #upload-area p {
+            margin: 10px 0;
+            color: #6e6e73;
+        }
+        #upload-area span {
+            color: #007aff;
+            cursor: pointer;
+        }
+        button {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload JPEG Images</h1>
+    <div id="upload-area">
+        <p>Drag & Drop or <span>Click to Upload</span></p>
+    </div>
+    <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data" style="display:none;">
+        <input type="file" name="images" multiple accept="image/jpeg, image/png">
+        <button type="submit">Upload</button>
+    </form>
+    <audio id="startup-sound" src="{{ url_for('static', filename='startup-sound.mp3') }}"></audio>
+    <script>
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.querySelector('input[type="file"]');
+        const uploadForm = document.getElementById('upload-form');
+        const startupSound = document.getElementById('startup-sound');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', () => uploadForm.submit());
+
+        uploadArea.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (event) => {
+            event.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                uploadForm.submit();
+            }
+        });
+
+        window.addEventListener('load', () => {
+            startupSound.play();
+        });
+    </script>
+</body>
+</html>
